@@ -1,0 +1,221 @@
+.scan-results {
+  max-width: 860px;
+  margin: 0;
+  min-width: 0;
+}
+.scan-results .scan-slip {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: none;
+}
+.scan-slip-head,
+.scan-slip-kind,
+.scan-pager {
+  display: flex;
+  align-items: center;
+}
+.scan-slip-head {
+  min-height: 34px;
+  gap: 8px;
+  justify-content: space-between;
+}
+.scan-slip-kind {
+  gap: 10px;
+  min-width: 0;
+}
+.scan-slip-kind h2 {
+  margin: 0;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.23;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.scan-slip-kind h2:focus {
+  outline: 0;
+}
+.scan-done-icon {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.scan-done-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
+}
+.scan-pager {
+  gap: 0;
+  flex: none;
+  font:
+    12px/1.2 'IBM Plex Mono',
+    monospace;
+  color: var(--muted);
+}
+.scan-pager button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: var(--ink);
+}
+.scan-pager button:disabled {
+  opacity: 0.25;
+}
+.scan-pager button svg {
+  width: 15px;
+  height: 15px;
+}
+.scan-results .scan-slip .payload-text {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  max-height: clamp(118px, 32dvh, 290px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+  font:
+    400 clamp(18px, 2.15vw, 30px)/1.42 'IBM Plex Mono',
+    monospace;
+  color: var(--ink);
+  letter-spacing: -0.045em;
+  user-select: text;
+}
+.scan-slip-count {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font:
+    11px/1.4 'IBM Plex Mono',
+    monospace;
+}
+.scan-slip-count span {
+  padding: 0 3px;
+}
+.scan-empty-text,
+.scan-copy-error {
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.scan-result-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 19px;
+}
+.scan-result-actions button {
+  display: inline-flex;
+  line-height: 1.12;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  min-height: 45px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+.scan-result-actions button svg {
+  width: 16px;
+  height: 16px;
+}
+.scan-result-actions button:hover {
+  border-color: var(--accent);
+}
+.scan-result-actions .scan-action-primary {
+  color: var(--surface);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.scan-result-actions button[aria-expanded='true'] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.scan-result-more:not([hidden]) {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.scan-result-more > button {
+  justify-self: start;
+}
+.scan-qr-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.scan-qr-warning {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 14px;
+}
+.scan-qr-warning ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.scan-qr-caption {
+  margin: 0;
+  padding: 0 10px 8px;
+  text-align: center;
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .scan-results .scan-slip {
+    padding: 15px;
+  }
+  .scan-result-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .scan-results .scan-slip .payload-text {
+    margin-top: 12px;
+    padding-top: 12px;
+    font-size: clamp(17px, 4.5vw, 22px);
+  }
+}
+@media (max-width: 360px), (max-height: 620px) and (max-width: 640px) {
+  .scan-results .scan-slip {
+    padding: 12px;
+  }
+  .scan-slip-head {
+    min-height: 30px;
+  }
+  .scan-results .scan-slip .payload-text {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .scan-result-actions {
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .scan-result-actions button {
+    font-size: 12px;
+    min-height: 44px;
+  }
+}

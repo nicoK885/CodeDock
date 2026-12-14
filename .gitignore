@@ -1,0 +1,17 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.log
+*.tsbuildinfo
+.playwright-cli/
+
+output/
+
+
+# Local deployment settings and device-specific examples
+.env
+.env.*
+!.env.example
+docs/CodeDock-iPhone.png
+docs/screenshots/

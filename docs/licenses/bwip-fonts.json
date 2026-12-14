@@ -1,0 +1,20 @@
+[
+  {
+    "name": "OCR-A",
+    "version": "Version 2 (embedded TrueType name record)",
+    "attribution": "Matthew Skala (2011-12); based on code by Richard B. Wales (1988-89) and Tor Lillqvist",
+    "source": "https://tsukurimashou.org/files/ocr-0.3.1.zip",
+    "sourceFile": "ocr-0.3.1/msk-ocra.mp",
+    "license": "Author-supplied font terms",
+    "text": "OCR A for MetaType1\nTranslated by Matthew Skala from METAFONT code, starting March 2011\n\nI, Matthew Skala, release my work on this to the public domain.  However,\nthe copyright notice below, from the METAFONT code I used as a source,\nmay be applicable.\n\n\n\nMETAFONT-84 Definition for OCR-A Optical Character Recognition Font\n(C) Copyright 1988, 1989 Richard B. Wales.  All Rights Reserved.\n\nCoded by:\n\n\tRichard B. Wales\n\tComputer Science Department\n\tUniversity of California, Los Angeles (UCLA)\n\tLos Angeles, California 90024-1596 (USA)\n\t+1 (213) 825-5683\n\twales@CS.UCLA.EDU\n\nSource of information:\n\n\tANSI Standard X3.17-1977 (approved January 20, 1977, by the\n\tAmerican National Standards Institute, Inc.)\n\nBased on an earlier version by:\n\n\tTor Lillqvist\n\tComputing Services\n\tTechnical Research Centre of Finland\n\tTML@FINGATE.BITNET; mcvax!santra!tml\n\nTerms of copyright:\n\n\tYou may do anything you wish with this font definition, as\n\tlong as you retain the original copyright notice and credit\n\tinformation intact in the source, and do not charge any fee\n\tfor distribution of either the source or any fonts derived\n\tfrom it beyond a reasonable copying or communications charge.\n\nDisclaimer:\n\n\tWhile I have made every reasonable effort to make this font\n\tdefinition correspond to the specifications in ANSI Standard\n\tX3.17-1977, I do not guarantee that it conforms fully to all\n\tofficial requirements for the OCR-A font, nor that the char-\n\tacters produced from this definition will be usable by any\n\tparticular OCR hardware and/or software.  It is the respon-\n\tsibility of the user to determine the usability of this font\n\tdefinition for his application.  Use of this font definition\n\tis totally at the user's own risk and without any warranty\n\twhatsoever, express or implied.  Neither the author nor his\n\temployer will be responsible for any damages, including\n\tsecondary or consequential damages, arising out of the use of\n\tthis font definition.\n\n\tThe four ASCII characters \"Tilde\", \"Underline\", \"Grave Accent\",\n\tand \"Vertical Bar\" do not appear as part of ANSI X3.17-1977.\n\tIn order to make a complete ASCII character set, I supplemented\n\tthe standard with my own designs for these four characters.\n\tSince these characters are not part of any standard, they will\n\tpresumably *NOT* be readable by any existing OCR-A equipment."
+  },
+  {
+    "name": "OCR-B",
+    "version": "Version 2 (embedded TrueType name record)",
+    "attribution": "Matthew Skala (2011); based on code by Norbert Schwarz (1986, 2011)",
+    "source": "https://tsukurimashou.org/files/ocr-0.3.1.zip",
+    "sourceFile": "ocr-0.3.1/msk-ocrbmac.mp",
+    "license": "Author-supplied font terms",
+    "text": "Modified by Matthew Skala, March 2011, to make it MetaType1 compatible\n\n\n\nCopyright 1995, 2010 Norbert Schwarz\nYou may freely use, modify, and/or distribute this file, without limitation."
+  }
+]
