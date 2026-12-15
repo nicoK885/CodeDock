@@ -45,3 +45,7 @@ Generation and decoding run on the device. Scanning a link displays its contents
 Run `npm run dev` for the development server on port 5187. The production build generates `dist/THIRD-PARTY-NOTICES.json` and checks the decoder version against its notices. Preserve these notices with the build.
 
 [Architecture](docs/ARCHITECTURE.md) · [Verification](CONTRIBUTING.md) · [Device checklist](docs/TEST_REPORT.md) · [Roadmap](docs/ROADMAP.md)
+
+## License
+
+CodeDock is licensed under the [MIT License](LICENSE). Third-party libraries and fonts retain their own licenses. See the generated `dist/THIRD-PARTY-NOTICES.json` for details.

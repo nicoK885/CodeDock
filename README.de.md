@@ -46,3 +46,7 @@ npm run test:e2e
 Für den Quellcode sind Node.js 24 und npm erforderlich. Die installierte PWA braucht weder Node.js noch einen Server für die lokale Verarbeitung. Paketbezug und Browserinstallation für die Testumgebung benötigen einmalig Internetzugang.
 
 [Formatmatrix und Referenzbilder](docs/FORMATS.md) · [Architektur und Datenschutz](docs/ARCHITECTURE.md) · [Testbericht und manuelle Geräteprüfung](docs/TEST_REPORT.md) · [Roadmap](docs/ROADMAP.md)
+
+## Lizenz
+
+CodeDock steht unter der [MIT-Lizenz](LICENSE). Für Bibliotheken und Schriften gelten die jeweiligen Drittlizenzen. Der Build erstellt dazu `dist/THIRD-PARTY-NOTICES.json`.
