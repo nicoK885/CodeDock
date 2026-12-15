@@ -1,48 +1,47 @@
 # CodeDock
 
-Eine persönliche Code-Werkstatt für Windows und iPhone. Erstelle QR-Codes und Barcodes, lies Bilder oder Kameraframes, prüfe Formatwechsel und übertrage Text direkt von Bildschirm zu Kamera. Alle Nutzdaten bleiben auf dem Gerät.
+Create and scan QR codes, Data Matrix symbols and barcodes in a browser. Move text from a PC to a phone by pointing the camera at the screen. No pairing or account is required.
 
+[Deutsch](README.de.md) · [Installation](docs/INSTALL.md) · [Format support](docs/FORMATS.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-## Starten
+![CodeDock showing a QR code for an example URL](docs/preview.png)
 
-Unter Windows mit installiertem Node.js 24 LTS genügt ein Doppelklick auf [Start-CodeDock.cmd](Start-CodeDock.cmd). Beim ersten Start installiert der Starter bei Bedarf die gesperrten Paketversionen und baut die App. Anschliessend öffnet er [CodeDock auf diesem PC](http://127.0.0.1:4188).
+## Try it on Windows
+
+Install Node.js 24 LTS with npm. Double-click [Start-CodeDock.cmd](Start-CodeDock.cmd) or run the following in PowerShell.
 
 ```powershell
-cd "PFAD_ZU_CODEDOCK"
+git clone https://github.com/nicoK885/CodeDock.git
+cd CodeDock
 npm ci
 npm run build
 npm start
 ```
 
-Die Build-Artefakte liegen unter `dist/`. Die Entwicklungsansicht startet mit `npm run dev` auf Port 5187. Der Produktionsserver hört auf der Loopback-Adresse. Der [Installationsleitfaden](docs/INSTALL.md) beschreibt den eigenen privaten HTTPS-Port für Tailscale Serve sowie die Installation in Safari, Edge und Chrome.
+Open [CodeDock on this PC](http://127.0.0.1:4188). The interface is in German. For a phone, use the [private HTTPS setup](docs/INSTALL.md) and allow camera access when prompted.
 
-## Im Alltag
+1. Choose **Erstellen**, type `Grüezi 0007` and select **Vollbild**.
+2. On a second device, open **Scannen** and point the camera at the code. Compare the text, including the leading zeroes.
+3. With one device, choose **Exportieren → PNG** and open the saved image in the scanner instead.
 
-Auf dem Handy öffnet sich **Scannen**, auf dem Desktop **Erstellen**. Die drei Bereiche sind jederzeit über die Navigation erreichbar.
+## What you can do
 
-- **Scannen** liest Codes mit der Kamera oder aus einem Bild. Nach einem Treffer stoppt die Kamera. Der Inhalt und die Aktionen «Kopieren», «Nächster Scan», «Als QR zeigen» und «Mehr» ersetzen den Sucher. Unter «Mehr» findest du Speichern, Rohbytes, ECI, GS1 und die geprüfte Formatumwandlung.
-- **Erstellen** zeigt beim Tippen direkt einen QR-Code. «Vollbild» vergrössert ihn für das andere Gerät. «Optionen» öffnet alle 14 Formate, Vorlagen, Fehlerkorrektur und Formatberater. PNG und SVG findest du unter «Exportieren».
-- **Sammlung** enthält ausdrücklich gespeicherte Codes. Originale und Varianten gehören zusammen. Du kannst sie benennen, bearbeiten, suchen, als Favoriten markieren und über «Backup und Speicher» sichern oder wiederherstellen.
+| Task | Where to look |
+| --- | --- |
+| Choose from 14 formats, use a template or export PNG and SVG | **Erstellen → Optionen** or **Exportieren** |
+| Inspect bytes, ECI and GS1 information before converting | **Scannen → Mehr** |
+| Save variants, search, mark favourites and export a JSON backup | **Sammlung** |
 
-**Zwischen Geräten übertragen:** Auf dem ersten Gerät unter «Erstellen» Text eingeben und «Vollbild» öffnen. Auf dem zweiten Gerät unter «Scannen» die Kamera starten und den Inhalt kopieren. Beide Richtungen funktionieren optisch, einschliesslich führender Nullen, Zeilenumbrüchen und Unicode.
+Format conversions have limits. Reading back the same bytes does not guarantee that a shop or ticket system will accept a regenerated symbol. Check the [format matrix](docs/FORMATS.md) before relying on a conversion.
 
-## Was «offline bereit» bedeutet
+## Offline use and privacy
 
-Die installierte App bestätigt die Bereitschaft nach Prüfung des vollständigen lokalen App-Pakets einschliesslich Decoder, WASM und Schriften. Danach funktionieren die Werkzeuge auch bei ausgeschaltetem Windows-Server, solange der Browser seine Website-Daten behält. Installierte iPhone-App einmal **vom Home-Bildschirm** mit erreichbarem Server öffnen. Den Cache-Status siehst du oben neben den Geräteeinstellungen. Für Updates öffnest du dieselbe installierte App nochmals mit Verbindung zum privaten Server.
+Open the installed app once while connected. Wait for **Offline bereit** before disconnecting. On iPhone, do this from the Home Screen icon. The browser caches the app, fonts and WebAssembly decoder. Removing site data can clear both the cache and the collection.
 
-Gespeicherte Codes sind im Browserprofil und in exportierten Backups unverschlüsselt. Ein gescannter Link wird als Text angezeigt. Die App öffnet ihn nie automatisch. Ob ein Händler, eine Schranke oder ein Ticketsystem einen neu erzeugten Code akzeptiert, kann CodeDock nicht feststellen.
+Generation and decoding run on the device. Scanning a link displays its contents without opening it. Saving a code is an explicit action. The local collection and exported backups are unencrypted.
 
-## Prüfen und weiterentwickeln
+## Development
 
-```powershell
-npm run typecheck
-npm run lint
-npm test
-npx playwright install chromium webkit
-npm run build
-npm run test:e2e
-```
+Run `npm run dev` for the development server on port 5187. The production build generates `dist/THIRD-PARTY-NOTICES.json` and checks the decoder version against its notices. Preserve these notices with the build.
 
-Für den Quellcode sind Node.js 24 und npm erforderlich. Die installierte PWA braucht weder Node.js noch einen Server für die lokale Verarbeitung. Paketbezug und Browserinstallation für die Testumgebung benötigen einmalig Internetzugang.
-
-[Formatmatrix und Referenzbilder](docs/FORMATS.md) · [Architektur und Datenschutz](docs/ARCHITECTURE.md) · [Testbericht und manuelle Geräteprüfung](docs/TEST_REPORT.md) · [Roadmap](docs/ROADMAP.md)
+[Architecture](docs/ARCHITECTURE.md) · [Verification](CONTRIBUTING.md) · [Device checklist](docs/TEST_REPORT.md) · [Roadmap](docs/ROADMAP.md)

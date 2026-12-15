@@ -15,3 +15,12 @@ output/
 !.env.example
 docs/CodeDock-iPhone.png
 docs/screenshots/
+
+# Private local exports and credentials
+*.pem
+*.p12
+*.pfx
+*.key
+*.har
+private/
+codedock-backup*.json

@@ -1,6 +1,6 @@
 import { test, expect, webkit, type Page } from '@playwright/test'
 import { resolve } from 'node:path'
-const base = 'http://127.0.0.1:4188/'
+const base = 'http://127.0.0.1:14188/'
 const fixture = (name: string) => resolve('tests/scanner-fixtures', name)
 async function saveCode(page: Page, name: string) {
   const dialog = page.getByRole('dialog').last()

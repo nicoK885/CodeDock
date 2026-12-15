@@ -95,7 +95,7 @@ test('offline template, PNG transfer, explicit save and JSON restore on the same
   await page.getByRole('link', { name: 'Erstellen' }).click()
   await page.getByRole('button', { name: 'Optionen' }).click()
   await page.getByLabel('Vorlage', { exact: true }).selectOption('telephone')
-  await page.getByLabel('Telefonnummer', { exact: true }).fill('+41 00 012 34 56')
+  await page.getByLabel('Telefonnummer', { exact: true }).fill('+00 00 000 00 00')
   await page.getByRole('button', { name: 'Exportieren' }).click()
   const pngDownload = page.waitForEvent('download')
   await page.getByRole('button', { name: 'PNG', exact: true }).click()
@@ -104,7 +104,7 @@ test('offline template, PNG transfer, explicit save and JSON restore on the same
   await page
     .getByLabel('Barcode-Bild wählen')
     .setInputFiles({ name: 'test.png', mimeType: 'image/png', buffer: image })
-  const exact = 'tel:+41000123456'
+  const exact = 'tel:+00000000000'
   await expect(page.locator('.payload-text')).toHaveJSProperty('textContent', exact)
   await page.getByRole('button', { name: 'Mehr' }).click()
   await page.getByRole('button', { name: 'Speichern', exact: true }).click()
