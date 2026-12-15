@@ -295,6 +295,7 @@ test('an installed update waits for the previous client and preserves its saved 
       (await caches.keys()).find((key) => key.startsWith('codedock-app-')),
     )
     await cp(join(root, 'dist'), join(sandbox, 'dist'), { recursive: true })
+    const replacement = context.waitForEvent('serviceworker')
     await page.evaluate(async () => {
       await (await navigator.serviceWorker.getRegistration())!.update()
     })
@@ -305,7 +306,13 @@ test('an installed update waits for the previous client and preserves its saved 
     // The waiting worker cannot evict assets used by this client; collection stays usable.
     await page.goto(server.origin + '/#collection')
     await expect(page.getByText(group, { exact: true }).first()).toBeVisible()
+    const nextWorker = await replacement
     await page.close()
+    // Opening a new client while the old worker still controls the origin
+    // can postpone activation indefinitely. Observe cleanup from the worker.
+    await expect
+      .poll(() => nextWorker.evaluate(() => caches.keys()), { timeout: 15_000 })
+      .not.toContain(previousCache)
     const upgraded = await context.newPage()
     await upgraded.goto(server.origin + '/#collection')
     await ready(upgraded)
@@ -318,6 +325,21 @@ test('an installed update waits for the previous client and preserves its saved 
     await server.stop()
   }
 })
+
+// Chromium can coalesce rapid network changes. Confirm each transition
+// from the page before the next one is requested.
+async function reconnect(page: Page) {
+  for (const offline of [true, false]) {
+    const event = offline ? 'offline' : 'online'
+    await page.evaluate((name) => {
+      window.addEventListener(name, () => {
+        document.documentElement.dataset.networkEvent = name
+      }, { once: true })
+    }, event)
+    await page.context().setOffline(offline)
+    await page.waitForFunction((name) => document.documentElement.dataset.networkEvent === name, event)
+  }
+}
 
 test('a failed first install retries after reconnecting and repairs a missing reader', async ({
   browser,
@@ -346,8 +368,7 @@ test('a failed first install retries after reconnecting and repairs a missing re
     await expect(page.locator('.device-status small').first()).toHaveText('Offline-Cache nicht bereit')
     expect(await page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(false)
     allowReader = true
-    await context.setOffline(true)
-    await context.setOffline(false)
+    await reconnect(page)
     await ready(page)
     expect(await page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true)
     const wasmPath = await page.evaluate(async () => {
@@ -369,8 +390,7 @@ test('a failed first install retries after reconnecting and repairs a missing re
     ).toBe(false)
     await expect(page.locator('.device-status small').first()).toHaveText('Offline-Cache nicht bereit')
     allowReader = true
-    await context.setOffline(true)
-    await context.setOffline(false)
+    await reconnect(page)
     await ready(page)
     expect(await page.evaluate(async (path) => Boolean(await caches.match(path)), wasmPath)).toBe(true)
   } finally {
