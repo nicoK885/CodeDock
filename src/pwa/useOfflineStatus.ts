@@ -33,7 +33,9 @@ export function useOfflineStatus(): OfflineStatus {
     if (initial !== 'preparing') return
     let alive = true
     let attempt = 0
-    const verify = async () => {
+    let retry: ReturnType<typeof setTimeout> | undefined
+    const verify = async (retries = 0) => {
+      clearTimeout(retry)
       const ticket = ++attempt
       const current = () => alive && ticket === attempt
       try {
@@ -42,7 +44,15 @@ export function useOfflineStatus(): OfflineStatus {
           // Navigations already let the browser schedule worker updates. A
           // cached launch never needs to register again or contact the server.
           const ready = await checked(controller)
-          if (current()) setStatus(ready ? 'ready' : 'unavailable')
+          if (!current()) return
+          setStatus(ready ? 'ready' : 'unavailable')
+          // The page can receive "online" before the worker can fetch again.
+          // Retry only a failed reconnect, never a normal offline launch.
+          if (!ready && retries > 0 && navigator.onLine) {
+            retry = setTimeout(() => {
+              if (current() && navigator.onLine) void verify(retries - 1)
+            }, 1000)
+          }
           return
         }
         const registration = await navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
@@ -79,7 +89,8 @@ export function useOfflineStatus(): OfflineStatus {
     window.addEventListener('pageshow', update)
     // Retry the entire registration after a failed initial download as well
     // as missing-cache repair for an already installed worker.
-    window.addEventListener('online', update)
+    const reconnect = () => { void verify(2) }
+    window.addEventListener('online', reconnect)
     const timeout = setTimeout(() => {
       if (alive && !navigator.serviceWorker.controller) setStatus('unavailable')
     }, 90_000)
@@ -87,10 +98,11 @@ export function useOfflineStatus(): OfflineStatus {
     return () => {
       alive = false
       clearTimeout(timeout)
+      clearTimeout(retry)
       navigator.serviceWorker.removeEventListener('message', invalidated)
       navigator.serviceWorker.removeEventListener('controllerchange', update)
       window.removeEventListener('pageshow', update)
-      window.removeEventListener('online', update)
+      window.removeEventListener('online', reconnect)
     }
   }, [initial])
   return status

@@ -346,8 +346,10 @@ test('a failed first install retries after reconnecting and repairs a missing re
 }) => {
   const backend = await testServer(root)
   let allowReader = false
+  let repairFailures = 0
   const proxy = createServer((incoming, outgoing) => {
-    if (!allowReader && incoming.url?.endsWith('.wasm')) {
+    if (incoming.url?.endsWith('.wasm') && (!allowReader || repairFailures > 0)) {
+      if (allowReader) repairFailures--
       outgoing.writeHead(503, { 'Cache-Control': 'no-store' }).end()
       return
     }
@@ -390,8 +392,10 @@ test('a failed first install retries after reconnecting and repairs a missing re
     ).toBe(false)
     await expect(page.locator('.device-status small').first()).toHaveText('Offline-Cache nicht bereit')
     allowReader = true
+    repairFailures = 1
     await reconnect(page)
     await ready(page)
+    expect(repairFailures).toBe(0)
     expect(await page.evaluate(async (path) => Boolean(await caches.match(path)), wasmPath)).toBe(true)
   } finally {
     await context.close()
