@@ -120,12 +120,7 @@ export default function App() {
       <header className="app-header">
         <div className="header-inner">
           <span className="brand" aria-label="CodeDock">
-            <span className="brand-mark" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
+            <img className="brand-mark" src="/icon.svg" alt="" width="32" height="32" />
             <span>
               CodeDock<span className="brand-stop">.</span>
             </span>

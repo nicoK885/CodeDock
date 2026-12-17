@@ -1,4 +1,9 @@
-# CodeDock
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/lockup-dark.svg">
+    <img src="assets/brand/lockup-light.svg" alt="CodeDock" height="72">
+  </picture>
+</p>
 
 Eine persönliche Code-Werkstatt für Windows und iPhone. Erstelle QR-Codes und Barcodes, lies Bilder oder Kameraframes, prüfe Formatwechsel und übertrage Text direkt von Bildschirm zu Kamera. Alle Nutzdaten bleiben auf dem Gerät.
 

@@ -1,4 +1,9 @@
-# CodeDock
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/lockup-dark.svg">
+    <img src="assets/brand/lockup-light.svg" alt="CodeDock" height="72">
+  </picture>
+</p>
 
 Create and scan QR codes, Data Matrix symbols and barcodes in a browser. Move text from a PC to a phone by pointing the camera at the screen. No pairing or account is required.
 
